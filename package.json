@@ -1,0 +1,104 @@
+# Bot Discord FC26 Tournois
+
+Ce dossier contient le code du bot Discord pour gerer les tournois FC26.
+
+## Installation
+
+### 1. Prerequis
+
+- Node.js 18+
+- Un compte Discord Developer
+- Les variables d'environnement Supabase
+
+### 2. Creer une application Discord
+
+1. Allez sur [Discord Developer Portal](https://discord.com/developers/applications)
+2. Cliquez sur "New Application"
+3. Donnez un nom a votre application (ex: "FC26 Tournois Bot")
+4. Allez dans "Bot" et cliquez sur "Add Bot"
+5. Copiez le token du bot
+
+### 3. Inviter le bot sur votre serveur
+
+1. Allez dans "OAuth2" > "URL Generator"
+2. Selectionnez les scopes: `bot`, `applications.commands`
+3. Selectionnez les permissions: 
+   - Send Messages
+   - Embed Links
+   - Use Slash Commands
+   - Manage Messages
+4. Copiez l'URL et ouvrez-la dans votre navigateur
+
+### 4. Configuration
+
+Creez un fichier `.env` dans le dossier du bot:
+
+```env
+DISCORD_TOKEN=votre_token_discord
+DISCORD_CLIENT_ID=votre_client_id
+DISCORD_GUILD_ID=votre_guild_id (optionnel, pour dev)
+
+SUPABASE_URL=votre_url_supabase
+SUPABASE_SERVICE_ROLE_KEY=votre_service_role_key
+```
+
+### 5. Installation des dependances
+
+```bash
+npm install
+# ou
+pnpm install
+```
+
+### 6. Enregistrer les commandes slash
+
+```bash
+npm run deploy-commands
+```
+
+### 7. Lancer le bot
+
+```bash
+npm start
+# ou pour le developpement
+npm run dev
+```
+
+## Commandes disponibles
+
+| Commande | Description |
+|----------|-------------|
+| `/tournoi liste` | Liste les tournois disponibles |
+| `/tournoi info <id>` | Affiche les details d'un tournoi |
+| `/inscrire <tournoi>` | S'inscrire a un tournoi |
+| `/desinscrire <tournoi>` | Se desinscrire d'un tournoi |
+| `/match resultat <score1> <score2>` | Soumettre le resultat d'un match |
+| `/classement` | Affiche le classement global |
+| `/stats [joueur]` | Affiche les statistiques d'un joueur |
+| `/profil` | Affiche/modifie son profil |
+
+## Deploiement
+
+### Railway
+
+1. Creez un nouveau projet sur [Railway](https://railway.app)
+2. Connectez votre repo GitHub
+3. Ajoutez les variables d'environnement
+4. Deployez!
+
+### Render
+
+1. Creez un nouveau Web Service sur [Render](https://render.com)
+2. Connectez votre repo GitHub
+3. Build command: `npm install`
+4. Start command: `npm start`
+5. Ajoutez les variables d'environnement
+
+### VPS (PM2)
+
+```bash
+npm install -g pm2
+pm2 start src/index.js --name fc26-bot
+pm2 save
+pm2 startup
+```
